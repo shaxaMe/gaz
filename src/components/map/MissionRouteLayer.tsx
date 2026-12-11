@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
-import type maplibregl from 'maplibre-gl'
+import type * as maplibregl from 'maplibre-gl'
 import type { GeoJSONSource } from 'maplibre-gl'
+import type { FeatureCollection } from 'geojson'
 import { useMissionStore } from '../../store/missionStore'
 
 interface Props { map: maplibregl.Map }
@@ -8,11 +9,11 @@ interface Props { map: maplibregl.Map }
 const PLANNED_SOURCE   = 'mission-planned-src'
 const COMPLETED_SOURCE = 'mission-completed-src'
 
-function emptyFC(): GeoJSON.FeatureCollection {
+function emptyFC(): FeatureCollection {
   return { type: 'FeatureCollection', features: [] }
 }
 
-function lineFeature(coords: [number, number][]): GeoJSON.FeatureCollection {
+function lineFeature(coords: [number, number][]): FeatureCollection {
   if (coords.length < 2) return emptyFC()
   return {
     type: 'FeatureCollection',

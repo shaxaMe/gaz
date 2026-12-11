@@ -78,7 +78,7 @@ export function useUAVSimulation() {
         const lng = wp0[0] + segLng * t
         const lat = wp0[1] + segLat * t
 
-        if (!isPointInsideGeofence([lng, lat], TASHKENT_OPERATIONAL_BOUNDARY)) {
+        if (!isPointInsideGeofence([lng, lat] as [number, number], TASHKENT_OPERATIONAL_BOUNDARY)) {
           progress.waypointIndex = progress.waypointIndex === 0
             ? route.length - 2
             : (progress.waypointIndex - 1 + route.length) % route.length

@@ -1,4 +1,4 @@
-import { Building2, Wrench } from 'lucide-react'
+import { Wrench } from 'lucide-react'
 import { PanelContainer } from './PanelContainer'
 import { StatusBadge } from '../ui/StatusBadge'
 import { DataRow } from '../ui/DataRow'

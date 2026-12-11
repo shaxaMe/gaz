@@ -40,7 +40,7 @@ export const TASHKENT_OPERATIONAL_BOUNDARY = {
       [69.1400, 41.3500],
       [69.1450, 41.3850],
       [69.1450, 41.4050],
-    ]],
+    ]] as [number, number][][],
   },
 }
 

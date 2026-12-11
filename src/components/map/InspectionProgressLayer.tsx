@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
-import type maplibregl from 'maplibre-gl'
+import type * as maplibregl from 'maplibre-gl'
 import type { GeoJSONSource } from 'maplibre-gl'
+import type { FeatureCollection, Feature } from 'geojson'
 import { useInspectionStore } from '../../store/inspectionStore'
 import { useMapStore } from '../../store/mapStore'
 import { PIPELINES } from '../../data/pipelines'
@@ -15,11 +16,11 @@ const SRC_ANOM  = 'insp-anom-src'
 const ALL_LAYERS  = ['insp-anom', 'insp-cur', 'insp-ins-glow', 'insp-ins', 'insp-unins'] as const
 const ALL_SOURCES = [SRC_UNINS, SRC_INS, SRC_CUR, SRC_ANOM] as const
 
-function emptyFC(): GeoJSON.FeatureCollection {
+function emptyFC(): FeatureCollection {
   return { type: 'FeatureCollection', features: [] }
 }
 
-function lineFC(coords: [number, number][]): GeoJSON.FeatureCollection {
+function lineFC(coords: [number, number][]): FeatureCollection {
   if (coords.length < 2) return emptyFC()
   return {
     type: 'FeatureCollection',
@@ -140,7 +141,7 @@ export function InspectionProgressLayer({ map }: Props) {
     const curLat = p0[1] + (p1[1] - p0[1]) * segProgress
     const cur: [number, number][] = [p0, [curLng, curLat]]
 
-    const anomFeatures: GeoJSON.Feature[] = []
+    const anomFeatures: Feature[] = []
     Object.entries(segmentStates).forEach(([idxStr, state]) => {
       if (state !== 'warning' && state !== 'critical') return
       const i = Number(idxStr)

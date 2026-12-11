@@ -128,7 +128,7 @@ export function GasAnalyticsPage() {
                 color: 'var(--color-text-primary)',
                 fontSize: 12,
               }}
-              formatter={(v: number) => [`${v} ppm`, 'CH4']}
+              formatter={(v) => [`${v ?? 0} ppm`, 'CH4']}
             />
             <Area
               type="monotone"

@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import type maplibregl from 'maplibre-gl'
+import type * as maplibregl from 'maplibre-gl'
 import { Marker } from 'maplibre-gl'
 import { AIRPORTS } from '../../data/airports'
 import { useMapStore } from '../../store/mapStore'

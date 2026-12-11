@@ -1,5 +1,5 @@
 import { create } from 'zustand'
-import type maplibregl from 'maplibre-gl'
+import type * as maplibregl from 'maplibre-gl'
 import type { MapStyleId } from '../data/mapStyles'
 
 interface MapState {

@@ -13,7 +13,7 @@ const CYCLE = 16
 const PATROL_END = 7
 const HOVER_END = 8.5
 const SCAN_END = 12
-const ALERT_END = 15.5
+void 15.5 // ALERT_END — reserved for future animation phase
 
 export class UAVTwinScene {
   private scene: THREE.Scene

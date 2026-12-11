@@ -16,7 +16,7 @@ export function useMapInstance(containerRef: React.RefObject<HTMLDivElement | nu
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return
 
-    const map = new maplibregl.Map({
+    const mapOptions: maplibregl.MapOptions & { antialias?: boolean } = {
       container: containerRef.current,
       style: MAP_STYLE,
       center: TASHKENT_CENTER,
@@ -24,7 +24,8 @@ export function useMapInstance(containerRef: React.RefObject<HTMLDivElement | nu
       pitch: 0,
       bearing: 0,
       antialias: true,
-    })
+    }
+    const map = new maplibregl.Map(mapOptions)
 
     map.addControl(new maplibregl.ScaleControl({ maxWidth: 100, unit: 'metric' }), 'bottom-right')
 

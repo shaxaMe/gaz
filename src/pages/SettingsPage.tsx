@@ -49,7 +49,7 @@ export function SettingsPage() {
     cursor: 'not-allowed',
   }
 
-  function ToggleSwitch({ checked, _onChange }: { checked: boolean; _onChange: (v: boolean) => void }) {
+  function ToggleSwitch({ checked }: { checked: boolean; _onChange?: (v: boolean) => void }) {
     return (
       <div
         style={{
